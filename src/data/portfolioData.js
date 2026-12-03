@@ -70,7 +70,7 @@ export const proyectosPortfolio = [
     subtitulo: "Presencia, horas y actividades\ndel profesorado autónomo",
     descripcion: "Plataforma para centros de formación que centraliza la presencia, las horas confirmadas, las tutorías, las extras y la documentación del profesorado autónomo.",
     tags: ["Presencia", "Horas", "Tutorías"],
-    imagenIlustrada: new URL('../../imagenes/portfolio/portaldoc-logo.png', import.meta.url).href,
+    imagenIlustrada: new URL('../../imagenes/portfolio/portaldoc-logo-fondo-claro.svg', import.meta.url).href,
     demoUrl: "https://portaldoc.daniruiz.com/",
     destacado: true
   },
