@@ -1,84 +1,147 @@
 <!doctype html>
-<html lang="es">
+<html lang="es" data-type="software" data-radius="soft" data-buttons="solid" data-motion>
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="theme-color" content="#153f35">
-  <title>PortalDoc — La gestión docente, sin complicaciones</title>
-  <meta name="description" content="Presencia, horas reconocidas, tutorías, extras y documentación del profesorado autónomo. Una plataforma sencilla para Secretaría y docentes.">
-  <meta property="og:title" content="PortalDoc — La gestión docente, sin complicaciones">
-  <meta property="og:description" content="Un centro conectado. Una Secretaría con todo bajo control. Descubre PortalDoc, un proyecto de Dani Ruiz.">
+  <meta name="page-type" content="software">
+  <meta name="site-kind" content="software">
+  <meta name="theme-color" content="#0a1d17">
+  <title>PortalDoc — Gestión docente para centros de formación</title>
+  <meta name="description" content="Centraliza la presencia, las horas, las tutorías y el expediente de tu profesorado autónomo con PortalDoc.">
+  <meta property="og:title" content="PortalDoc — Gestión docente para centros de formación">
+  <meta property="og:description" content="Un espacio de trabajo para Secretaría. Un portal personal para cada docente.">
   <meta property="og:type" content="website">
   <meta property="og:url" content="https://portaldoc.daniruiz.com/">
   <link rel="canonical" href="https://portaldoc.daniruiz.com/">
-  <link rel="icon" href="./favicon.svg" type="image/svg+xml">
-  <link rel="stylesheet" href="./portaldoc.css">
-  <link rel="stylesheet" href="./commercial.css?v=contacto-20261005">
+  <link rel="icon" href="./assets/portaldoc-icono.svg" type="image/svg+xml">
+  <link rel="apple-touch-icon" sizes="180x180" href="./apple-touch-icon.png">
+  <meta name="apple-mobile-web-app-title" content="PortalDoc">
+  <link rel="preload" href="./assets/manrope-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="./estilo.css">
+  <link rel="stylesheet" href="./assets/motion/motion.css">
+  <link rel="stylesheet" href="./assets/moments/counter-rolls/moment.css">
+  <script>document.documentElement.classList.add('m-enter'); setTimeout(() => document.documentElement.classList.add('m-enter-done'), 700);</script>
+  <script type="module" src="./sitio.js"></script>
+  <script type="module" src="./assets/motion/motion.js"></script>
+  <script type="module" src="./assets/moments/activar.js"></script>
 </head>
-<body>
+<body id="inicio">
+  <!-- Software, collage. El verde de PortalDoc une la interfaz de producto con el nuevo isotipo. -->
   <a class="skip-link" href="#contenido">Saltar al contenido</a>
-  <header class="site-header">
-    <a class="brand" href="#" aria-label="PortalDoc, inicio"><span class="brand-symbol" aria-hidden="true"><i></i></span>Portal<span>Doc</span></a>
-    <nav aria-label="Navegación principal"><a href="#secretaria">Para Secretaría</a><a href="#docentes">Para docentes</a><a href="#como-funciona">Cómo funciona</a></nav>
-    <a class="button button-small header-cta" href="#contacto">Información <span aria-hidden="true">↗</span></a>
+  <header class="top">
+    <div class="wrap top-inner">
+      <a class="brand" href="#inicio" aria-label="PortalDoc, inicio"><img src="./assets/portaldoc-icono.svg" width="40" height="40" alt=""><span>Portal<span>Doc</span></span></a>
+      <nav class="main-nav" id="menu" aria-label="Navegación principal"><a href="#secretaria">Secretaría</a><a href="#docentes">Profesorado</a><a href="#preguntas">Preguntas</a></nav>
+      <a class="btn btn--primary nav-cta" href="#contacto">Solicitar una demo</a>
+      <button class="menu-toggle" type="button" aria-controls="menu" aria-expanded="false" aria-label="Abrir menú" hidden><svg class="icon" aria-hidden="true"><use href="./assets/iconos.svg#menu"/></svg></button>
+    </div>
   </header>
+
   <main id="contenido">
-    <section class="hero">
-      <div class="hero-orbit" aria-hidden="true"></div>
-      <div class="container hero-copy">
-        <span class="eyebrow"><span class="status-dot"></span> PENSADO PARA CENTROS DE FORMACIÓN</span>
-        <h1>La gestión docente,<br><em>sin complicaciones.</em></h1>
-        <p>Dedica menos tiempo a gestionar y más a tu centro.<br class="desktop-break"> Centraliza la presencia, las horas y la documentación de tu profesorado autónomo.</p>
-        <div class="hero-actions"><a class="button" href="#contacto">Solicitar información <span aria-hidden="true">↗</span></a><a class="text-link" href="#producto">Descubrir cómo funciona <span aria-hidden="true">↓</span></a></div>
-        <div class="hero-notes"><span><span aria-hidden="true">✓</span> Un espacio para Secretaría</span><span><span aria-hidden="true">✓</span> Un acceso para cada docente</span></div>
+    <section class="hero wrap" aria-labelledby="hero-title" data-enter>
+      <div class="hero-copy">
+        <p class="eyebrow" data-hero-step>Software para centros de formación</p>
+        <h1 id="hero-title"><span>La gestión docente,</span> <em>en un solo lugar.</em></h1>
+        <p class="lede" data-hero-step>Centraliza fichajes, horas y documentos de tu profesorado autónomo. Secretaría trabaja en el navegador y cada docente registra su presencia desde el móvil.</p>
+        <div class="actions" data-hero-step><a class="btn btn--primary" href="#contacto">Solicitar una demo</a><a class="btn btn--secondary" href="#producto"><svg class="icon" aria-hidden="true"><use href="./assets/iconos.svg#grid"/></svg> Explorar el producto</a></div>
       </div>
-      <div class="product-stage container" id="producto">
-        <div class="floating-note"><span class="note-icon" data-icon="check"></span><div>Todo en su sitio.<small>Más claridad para tu centro.</small></div></div>
-        <div class="browser-window">
-          <div class="browser-bar"><div class="browser-dots" aria-hidden="true"><i></i><i></i><i></i></div><span><span data-icon="lock"></span> PortalDoc · Vista del producto</span><span class="browser-end" aria-hidden="true">↗</span></div>
-          <div class="app-shell">
-            <aside class="app-sidebar"><div class="app-brand"><span class="brand-symbol mini" aria-hidden="true"><i></i></span>PortalDoc</div><span class="app-nav-label">ESPACIO DE SECRETARÍA</span><div class="demo-tabs" role="tablist" aria-label="Vistas del producto con datos ficticios" aria-orientation="vertical"><button type="button" id="tab-inicio" role="tab" aria-controls="demo-panel" aria-selected="true" data-view="inicio"><span data-icon="grid"></span>Inicio</button><button type="button" id="tab-presencia" role="tab" aria-controls="demo-panel" aria-selected="false" tabindex="-1" data-view="presencia"><span data-icon="calendar"></span>Presencia</button><button type="button" id="tab-horas" role="tab" aria-controls="demo-panel" aria-selected="false" tabindex="-1" data-view="horas"><span data-icon="clock"></span>Horas y estimaciones</button></div><div class="app-sidebar-bottom"><span class="status-dot"></span> Centro de Formación Horizonte<small>Datos ficticios de ejemplo</small></div></aside>
-            <div class="app-main" id="demo-panel" role="tabpanel" aria-labelledby="tab-inicio" tabindex="0"></div>
+      <div class="hero-art" data-visual data-enter-media>
+        <div class="hero-grid" aria-hidden="true"></div><canvas class="portal-field" aria-hidden="true"></canvas>
+        <figure class="hero-window">
+          <div class="window-bar"><img src="./assets/portaldoc-icono.svg" width="24" height="24" alt=""><span>PortalDoc <b aria-hidden="true">/</b> Secretaría</span><small>Datos de ejemplo</small></div>
+          <img class="window-image" src="./assets/panel.jpg" width="1440" height="745" alt="Panel de Secretaría con correcciones, tutorías y documentación por atender y actividad del centro" fetchpriority="high">
+        </figure>
+        <div class="hero-receipt" aria-hidden="true"><span class="receipt-icon"><svg class="icon"><use href="./assets/iconos.svg#check"/></svg></span><div><strong>Entrada registrada</strong><small>Docente A · 09:00</small></div></div>
+        <button type="button" class="effect-toggle" aria-pressed="false" aria-label="Pausar el efecto visual" hidden><span aria-hidden="true">Ⅱ</span></button>
+      </div>
+      <ul class="hero-index" aria-label="Áreas de PortalDoc">
+        <li><a href="#secretaria"><svg class="icon" aria-hidden="true"><use href="./assets/iconos.svg#calendar"/></svg> Presencia y correcciones</a></li>
+        <li><a href="#horas"><svg class="icon" aria-hidden="true"><use href="./assets/iconos.svg#hours"/></svg> Horas y actividades</a></li>
+        <li><a href="#expediente"><svg class="icon" aria-hidden="true"><use href="./assets/iconos.svg#folder"/></svg> Expediente digital</a></li>
+      </ul>
+    </section>
+
+    <section class="product" id="secretaria" aria-labelledby="product-title">
+      <div class="wrap" id="producto">
+        <div class="section-intro"><div><p class="eyebrow">Secretaría</p><h2 id="product-title">Del fichaje al<br> cierre del mes.</h2></div><p class="section-lede">Consulta los fichajes, resuelve solicitudes y revisa las horas y el expediente de cada docente desde el panel del centro.</p></div>
+        <div class="tour" aria-label="Vistas del producto">
+          <div class="tour-tabs" role="tablist" aria-label="Áreas de Secretaría">
+            <button type="button" id="vista-presencia" role="tab" aria-selected="true" aria-controls="detalle-presencia"><svg class="icon" aria-hidden="true"><use href="./assets/iconos.svg#calendar"/></svg> Presencia</button>
+            <button type="button" id="horas" role="tab" aria-selected="false" aria-controls="detalle-horas" tabindex="-1"><svg class="icon" aria-hidden="true"><use href="./assets/iconos.svg#hours"/></svg> Horas y extras</button>
+            <button type="button" id="expediente" role="tab" aria-selected="false" aria-controls="detalle-expediente" tabindex="-1"><svg class="icon" aria-hidden="true"><use href="./assets/iconos.svg#folder"/></svg> Expediente</button>
+          </div>
+          <div class="tour-board app-frame">
+            <article id="detalle-presencia" class="tour-panel" role="tabpanel" aria-labelledby="vista-presencia" tabindex="0">
+              <div class="tour-copy"><h3>Cada tramo, en su día.</h3><p>Consulta entradas y salidas por docente. Las solicitudes de corrección conservan su historial y la resolución de Secretaría.</p></div>
+              <img src="./assets/presencia.jpg" width="1440" height="835" alt="Calendario mensual de presencia con tramos por día" loading="lazy" decoding="async">
+            </article>
+            <article id="detalle-horas" class="tour-panel" role="tabpanel" aria-labelledby="horas" tabindex="0" hidden>
+              <div class="tour-copy"><h3>Horas confirmadas, cifras claras.</h3><p>El cálculo suma la base confirmada y las tutorías y extras aprobadas. La estimación distingue los periodos parciales.</p></div>
+              <img src="./assets/horas.jpg" width="1440" height="485" alt="Panel económico de Secretaría con horas e importe parcial" loading="lazy" decoding="async">
+            </article>
+            <article id="detalle-expediente" class="tour-panel" role="tabpanel" aria-labelledby="expediente" tabindex="0" hidden>
+              <div class="tour-copy"><h3>Un expediente por docente.</h3><p>Organiza archivos por categoría, solicita documentación y consulta el historial de entregas y versiones.</p></div>
+              <img src="./assets/expediente.jpg" width="1440" height="785" alt="Expediente individual con categorías y solicitudes de documentación" loading="lazy" decoding="async">
+            </article>
           </div>
         </div>
-        <div class="stage-caption"><span><span class="status-dot"></span> Una visión clara del día a día</span><span>Explora las tres vistas del producto <span aria-hidden="true">↑</span></span></div>
       </div>
     </section>
-    <section class="intro-strip container"><p>Menos hojas de cálculo.<br><strong>Más tiempo para tu centro.</strong></p><div><span data-icon="users"></span>Profesorado autónomo</div><div><span data-icon="grid"></span>Secretaría y dirección</div><div><span data-icon="book"></span>Centros de formación</div></section>
-    <section class="section container" id="secretaria">
-      <div class="section-heading"><div><span class="eyebrow">01 / EL ESPACIO DE SECRETARÍA</span><h2>Tu centro, de un vistazo.<br><em>Tu día, bajo control.</em></h2></div><p>De la primera entrada al cierre del mes. La información que necesitas, donde la necesitas.</p></div>
-      <div class="feature-grid">
-        <article class="feature-card presence-card"><div class="card-copy"><span class="feature-icon" data-icon="users"></span><h3>¿Quién está en el centro?</h3><p>Consulta la presencia activa, las entradas y salidas, y el movimiento del día desde un solo panel.</p></div><div class="presence-preview"><div class="preview-label"><span class="status-dot"></span> Ahora en el centro <span class="pill">3 docentes</span></div><div class="person"><span class="avatar purple">LC</span><div>Lucía Campos<small>Entrada 08:30 · 2 h 15 min</small></div><span class="pill">Dentro</span></div><div class="person"><span class="avatar blue">MR</span><div>Marcos Ríos<small>Entrada 09:00 · 1 h 45 min</small></div><span class="pill">Dentro</span></div><div class="person"><span class="avatar teal">EV</span><div>Elena Vidal<small>Entrada 10:00 · 45 min</small></div><span class="pill">Dentro</span></div></div></article>
-        <article class="feature-card calendar-card"><div class="card-copy"><span class="feature-icon" data-icon="calendar"></span><h3>Cada día tiene su historia.</h3><p>Un calendario visual con los días de presencia y el detalle de cada tramo. Las correcciones pasan por Secretaría.</p></div><div class="calendar-preview"><div class="preview-label">Octubre <span>2026</span></div><div class="mini-calendar" data-calendar="compact"></div><div class="calendar-legend"><span class="status-dot"></span> Con presencia <span class="legend-empty"></span> Sin registro</div></div></article>
-        <article class="feature-card extras-card"><div class="card-copy"><span class="feature-icon" data-icon="check"></span><h3>Las extras, bien reconocidas.</h3><p>Tutorías, clases extra, sustituciones o recuperaciones. Revisa cada solicitud y confirma las horas aprobadas.</p></div><div class="request-preview"><span class="request-type">TUTORÍA · SOLICITUD DE EJEMPLO</span><h4>Seguimiento de proyecto final</h4><p>Lucía Campos · 15 octubre · 16:00–17:00</p><div class="request-footer"><span class="pill amber">Pendiente de revisión</span><strong>1 h</strong></div></div><div class="workflow"><span>Solicitud</span><i>→</i><span>Revisión</span><i>→</i><span>Aprobación</span></div></article>
+
+    <section class="teacher" id="docentes" aria-labelledby="teacher-title">
+      <div class="wrap teacher-inner">
+        <div class="teacher-copy"><p class="eyebrow">Profesorado</p><h2 id="teacher-title">Fichar, consultar<br> y seguir con la clase.</h2><p class="section-lede">Cada docente registra su entrada y salida desde el móvil. En ese mismo espacio puede pedir correcciones, aportar documentos y escribir a Secretaría.</p>
+          <ul class="teacher-list"><li><svg class="icon" aria-hidden="true"><use href="./assets/iconos.svg#calendar"/></svg> Calendario y correcciones</li><li><svg class="icon" aria-hidden="true"><use href="./assets/iconos.svg#folder"/></svg> Solicitudes y documentación</li><li><svg class="icon" aria-hidden="true"><use href="./assets/iconos.svg#message"/></svg> Mensajes y notificaciones</li></ul>
+        </div>
+        <div class="phone-stage" data-visual>
+          <div class="phone-outline" aria-hidden="true"></div>
+          <div class="phone" aria-label="Demostración del portal docente">
+            <div class="phone-top"><img src="./assets/portaldoc-icono.svg" width="30" height="30" alt=""><b>PortalDoc</b><span>DA</span></div>
+            <div class="phone-content"><p class="phone-kicker">Demostración de fichaje</p><h3>Hola, Docente A</h3>
+              <div class="phone-attendance"><p id="status-fichaje" role="status"><i aria-hidden="true"></i><span>Fuera del centro</span></p><strong class="phone-time" id="hora-demo">09:00</strong><button class="btn phone-button" id="demo-fichaje" type="button"><svg class="icon" aria-hidden="true"><use href="./assets/iconos.svg#enter"/></svg><span>Simular entrada</span></button></div>
+              <div class="phone-row"><svg class="icon" aria-hidden="true"><use href="./assets/iconos.svg#calendar"/></svg><span>Presencia del día<small id="detalle-fichaje">Sin registros en la demo</small></span></div>
+              <div class="phone-row"><svg class="icon" aria-hidden="true"><use href="./assets/iconos.svg#folder"/></svg><span>Mi documentación<small>Expediente personal</small></span></div>
+            </div>
+            <div class="phone-dock" aria-hidden="true"><svg class="icon"><use href="./assets/iconos.svg#grid"/></svg><svg class="icon"><use href="./assets/iconos.svg#calendar"/></svg><svg class="icon"><use href="./assets/iconos.svg#folder"/></svg><svg class="icon"><use href="./assets/iconos.svg#message"/></svg></div>
+          </div>
+        </div>
       </div>
     </section>
-    <section class="hours-section" id="como-funciona"><div class="container hours-layout"><div class="hours-copy"><span class="eyebrow light">02 / HORAS CLARAS, CIFRAS CLARAS</span><h2>Del acuerdo semanal<br><em>al mes revisado.</em></h2><p>Configura las horas base de cada docente. Confirma las semanas completas y ajusta los tramos parciales con criterio.</p><ul class="check-list"><li>Propuestas para semanas completas.</li><li>Horas parciales revisadas por Secretaría.</li><li>Ajustes con motivo y trazabilidad.</li><li>Estimación económica con tarifa opcional.</li></ul><a class="text-link light-link" href="#contacto">Descubre cómo encaja en tu centro <span aria-hidden="true">↗</span></a></div><div class="hours-board"><div class="board-header"><span class="feature-icon" data-icon="clock"></span><div>Un cálculo que puedes entender.<small>Ejemplo de un periodo confirmado</small></div></div><div class="formula-row"><span>Horas base confirmadas</span><strong>80 <small>h</small></strong></div><div class="formula-row extras-row"><span><b>+</b> Extras aprobadas</span><strong>6 <small>h</small></strong></div><div class="formula-total"><span>Total computable</span><strong>86 <small>h</small></strong></div><div class="estimate"><div>Tarifa de ejemplo<small>21 €/h</small></div><div>Estimación del periodo<strong>1.806 €</strong></div></div><p class="board-footnote"><span data-icon="info"></span> La presencia se consulta por separado. Los importes son orientativos y dependen de las horas confirmadas.</p></div></div></section>
-    <section class="section container teacher-section" id="docentes"><div class="teacher-visual"><div class="phone-halo" aria-hidden="true"></div><div class="phone"><div class="phone-camera" aria-hidden="true"></div><div class="phone-top"><strong>9:41</strong><span aria-hidden="true">▮▮▮ ▰</span></div><div class="phone-brand"><span class="brand-symbol mini" aria-hidden="true"><i></i></span>PortalDoc <span class="avatar teal">LC</span></div><div class="phone-content"><span class="tiny-eyebrow">TU PORTAL DOCENTE</span><h3>Buenos días,<br>Lucía <span aria-hidden="true">☀</span></h3><p>Un nuevo día en el centro.</p><div class="phone-attendance"><span class="pill" id="phone-status">Fuera del centro</span><div class="phone-time">09:41</div><p>Lunes, 5 de octubre</p><button type="button" class="button phone-button" id="demo-attendance"><span data-icon="arrow"></span><span id="phone-action">Entrar al centro</span></button><small>Vista ilustrativa · datos ficticios</small></div><div class="phone-month"><div class="phone-label">Tu mes, a un vistazo <span data-icon="calendar"></span></div><div class="phone-stats"><div><strong>8</strong><small>días</small></div><div><strong>24 h</strong><small>presencia</small></div><div><strong>3 h</strong><small>media</small></div></div></div><div class="phone-shortcut"><span data-icon="users"></span><div>Tutorías y extras<small>Solicitudes y actividades</small></div><span>›</span></div><div class="phone-shortcut"><span data-icon="folder"></span><div>Mi documentación<small>Todo en mi expediente</small></div><span>›</span></div></div><div class="phone-home" aria-hidden="true"></div></div><div class="phone-float"><span data-icon="check"></span><div>Un acceso personal.<small>Un día a día más sencillo.</small></div></div></div><div class="teacher-copy"><span class="eyebrow">03 / EL PORTAL DEL PROFESOR</span><h2>Su día a día.<br><em>En la palma de la mano.</em></h2><p>Cada docente tiene su propio acceso para registrar presencia y gestionar sus solicitudes y documentos. Una experiencia sencilla, también desde el móvil.</p><div class="teacher-benefit"><span data-icon="arrow"></span><div><h3>Llegar. Registrar. Empezar.</h3><p>Entrada y salida con acciones claras, y consulta de los últimos registros.</p></div></div><div class="teacher-benefit"><span data-icon="calendar"></span><div><h3>Un calendario que lo cuenta todo.</h3><p>Días de presencia, duración de cada tramo y solicitudes de corrección.</p></div></div><div class="teacher-benefit"><span data-icon="users"></span><div><h3>Más que tutorías.</h3><p>Solicitudes de actividades futuras, clases extra, sustituciones, reuniones y recuperaciones para validación.</p></div></div><div class="teacher-benefit"><span data-icon="folder"></span><div><h3>Los documentos, a mano.</h3><p>Aporta y consulta la documentación que necesita el centro desde tu espacio.</p></div></div></div></section>
-    <section class="section container organisation-section"><div class="section-heading"><div><span class="eyebrow">04 / CADA COSA EN SU LUGAR</span><h2>Información ordenada.<br><em>Decisiones con contexto.</em></h2></div><p>Todo lo que acompaña a la actividad docente, conectado con su expediente.</p></div><div class="support-grid"><article><span class="feature-icon" data-icon="folder"></span><h3>Documentación centralizada</h3><p>Acuerdos, facturas, acreditaciones y otros archivos aportados por el profesorado. Un expediente al que volver.</p><div class="file-example"><span data-icon="file"></span><div>Documentación docente<small>Expediente de Lucía Campos</small></div><span aria-hidden="true">↗</span></div></article><article><span class="feature-icon" data-icon="file"></span><h3>Informes que se entienden</h3><p>Horas base, extras aprobadas y presencia en bloques claros. Consulta el periodo y prepara su informe para imprimir.</p><div class="report-example"><span>HORAS CONFIRMADAS</span><strong>80 h <b>+</b> 6 h <b>=</b> 86 h</strong></div></article><article><span class="feature-icon" data-icon="shield"></span><h3>Una historia trazable</h3><p>Consulta quién realizó cada acción y cuándo. Altas, registros, correcciones, ajustes y aprobaciones con contexto.</p><div class="audit-example"><span class="status-dot"></span><div>Secretaría confirmó las horas<small>5 oct · 10:32 · Registro de ejemplo</small></div></div></article></div></section>
-    <section class="commercial-section container" id="tu-centro">
-      <div class="section-heading"><div><span class="eyebrow">PENSADO PARA VUESTRA FORMA DE TRABAJAR</span><h2>¿Encaja en tu centro?<br><em>Vamos a verlo juntos.</em></h2></div><p>Si coordinas profesores autónomos o colaboradores por horas, empecemos por conocer vuestro día a día.</p></div>
-      <div class="journey-grid"><article><span class="step-number">01</span><h3>Cuéntame cómo trabajáis.</h3><p>Cuántos docentes colaboran con el centro y cómo gestionáis hoy la presencia, las extras y los documentos.</p></article><article><span class="step-number">02</span><h3>Vemos qué necesitas.</h3><p>Identificamos las tareas que os consumen tiempo y revisamos qué funciones de PortalDoc pueden ayudaros.</p></article><article><span class="step-number">03</span><h3>Definimos el siguiente paso.</h3><p>Hablamos del alcance, la puesta en marcha y las condiciones antes de tomar una decisión.</p></article></div>
-      <div class="maker-card"><span class="maker-avatar" aria-hidden="true">DR</span><div><span class="eyebrow">DETRÁS DE PORTALDOC</span><h3>Hola, soy Dani Ruiz.</h3><p>He desarrollado PortalDoc para reunir en un mismo lugar la presencia, las horas reconocidas y la documentación del profesorado. Si quieres saber si encaja en tu centro, puedes hablar directamente conmigo.</p></div><a class="text-link" href="https://daniruiz.com/">Conoce mi trabajo <span aria-hidden="true">↗</span></a></div>
+
+    <section class="principle" aria-labelledby="principle-title" data-moment="counter-rolls">
+      <div class="wrap principle-inner"><div><p class="eyebrow">Ejemplo de cálculo</p><h2 id="principle-title">La presencia y las horas computables se consultan por separado.</h2></div>
+        <dl class="equation"><div><dt>Base confirmada</dt><dd><span data-count>23</span><small> h</small></dd></div><div><dt>Extras aprobadas</dt><dd><span data-count>1,5</span><small> h</small></dd></div><div class="equation-result"><dt>Total computable</dt><dd><span data-count>24,5</span><small> h</small></dd></div></dl>
+      </div>
     </section>
-    <section class="faq-section container"><div><span class="eyebrow">LAS COSAS, CLARAS</span><h2>Lo que conviene<br><em>saber.</em></h2></div><div class="faq-list"><details><summary>¿Cómo puedo informarme sobre PortalDoc?<span aria-hidden="true">+</span></summary><p>Cuéntame qué tipo de centro gestionas y qué necesitas organizar. Revisaremos si PortalDoc encaja y hablaremos del alcance y las condiciones. La demo completa estará disponible más adelante; las vistas de esta página son ilustrativas.</p></details><details open><summary>¿La presencia determina el importe a cobrar?<span aria-hidden="true">+</span></summary><p>La presencia indica cuánto tiempo se ha permanecido en el centro. El cálculo económico utiliza las horas base confirmadas por Secretaría más las extras aprobadas, multiplicadas por la tarifa configurada.</p></details><details><summary>¿Puedo usar PortalDoc sin tarifas económicas?<span aria-hidden="true">+</span></summary><p>Sí. La tarifa por hora es opcional. Puedes gestionar presencia, horas, actividades, documentos e informes sin mostrar importes económicos.</p></details><details><summary>¿Qué ocurre si alguien olvida registrar una entrada o salida?<span aria-hidden="true">+</span></summary><p>El docente puede solicitar una corrección. Secretaría la revisa y resuelve, manteniendo la trazabilidad de la modificación.</p></details><details><summary>¿Se puede limitar el registro a la red del centro?<span aria-hidden="true">+</span></summary><p>Sí. El centro puede configurar sus IP públicas autorizadas para restringir las entradas y salidas a esa red.</p></details><details><summary>¿PortalDoc genera nóminas o facturas oficiales?<span aria-hidden="true">+</span></summary><p>PortalDoc gestiona presencia y actividad de profesores autónomos o colaboradores por horas. Ofrece informes y estimaciones orientativas; las nóminas y la emisión de facturas oficiales quedan fuera de su alcance.</p></details></div></section>
-    <section class="contact-section container commercial-contact" id="contacto">
-      <div class="contact-orbit" aria-hidden="true"></div>
-      <div class="contact-copy"><span class="eyebrow">HABLEMOS DE TU CENTRO</span><h2>El primer paso:<br><em>conocernos.</em></h2><p>Cuéntame cómo gestionáis vuestro profesorado y qué os gustaría simplificar. Veamos si PortalDoc puede ayudaros.</p><div class="contact-person"><span class="maker-avatar" aria-hidden="true">DR</span><div><strong>Dani Ruiz</strong><span>Desarrollador de PortalDoc</span><a href="mailto:contacto@daniruiz.com?subject=Informaci%C3%B3n%20sobre%20PortalDoc">contacto@daniruiz.com <span aria-hidden="true">↗</span></a></div></div><p class="contact-note">Una primera conversación, sin compromiso.<br>También puedes escribirme directamente por correo.</p></div>
-      <form id="enquiry-form" class="enquiry-form">
-        <h3>Solicita información</h3><p class="form-intro">Un poco de contexto para empezar.</p>
-        <div class="form-grid"><label>Tu nombre <span aria-hidden="true">*</span><input name="name" autocomplete="name" required maxlength="100" placeholder="¿Cómo te llamas?"></label><label>Centro de formación <span aria-hidden="true">*</span><input name="centre" autocomplete="organization" required maxlength="150" placeholder="Nombre del centro"></label><label>Correo de contacto <span aria-hidden="true">*</span><input name="email" type="email" autocomplete="email" required maxlength="150" placeholder="tu@centro.es"></label><label>Docentes colaboradores<select name="teachers"><option value="Por concretar">Selecciona una opción</option><option>De 1 a 10</option><option>De 11 a 30</option><option>Más de 30</option></select></label></div>
-        <label>¿Qué te gustaría simplificar?<textarea name="message" rows="3" maxlength="2000" placeholder="Presencia, revisión de horas, tutorías, documentación…"></textarea></label>
-        <label class="form-trap" aria-hidden="true">Sitio web<input name="website" tabindex="-1" autocomplete="off" maxlength="200"></label>
-        <div id="contact-verification" aria-label="Verificación antispam"></div>
-        <button class="button" type="submit" id="enquiry-submit" disabled>Preparando envío…</button>
-        <p class="form-note">Enviarás tu consulta directamente a Dani Ruiz. Usaré tus datos para responder a tu solicitud. No los añadiré a listas comerciales.</p>
-        <div class="enquiry-result" id="enquiry-result" hidden><p id="enquiry-status" role="status" aria-live="polite" tabindex="-1"></p></div>
-        <noscript><p class="form-note">Para enviar la consulta, activa JavaScript o escribe directamente a <a href="mailto:contacto@daniruiz.com">contacto@daniruiz.com</a>.</p></noscript>
-      </form>
+
+    <section class="wrap questions" id="preguntas" aria-labelledby="questions-title">
+      <div><p class="eyebrow">Preguntas frecuentes</p><h2 id="questions-title">Antes de la demo.</h2></div>
+      <div class="faq-list">
+        <details><summary>¿Para qué centros está pensado PortalDoc?</summary><p>Para centros de formación que coordinan profesorado autónomo o colaboradores por horas. Secretaría y cada docente tienen su propio espacio de trabajo.</p></details>
+        <details><summary>¿Qué ocurre si alguien olvida registrar una salida?</summary><p>El docente puede solicitar una corrección. Secretaría revisa los tramos y deja constancia de la resolución.</p></details>
+        <details><summary>¿Cómo se calcula el importe del mes?</summary><p>Las horas base confirmadas y las extras aprobadas se multiplican por la tarifa configurada. La tarifa es opcional. PortalDoc ofrece estimaciones e informes, y la facturación oficial se realiza en el sistema que use tu centro.</p></details>
+        <details><summary>¿Se puede restringir el fichaje a la red del centro?</summary><p>Sí. El centro puede indicar las direcciones IP públicas autorizadas para registrar entradas y salidas.</p></details>
+        <details><summary>¿Quién puede acceder al expediente?</summary><p>El docente consulta los archivos compartidos de su propio expediente. Secretaría gestiona los documentos con los permisos de su centro.</p></details>
+      </div>
+    </section>
+
+    <section class="contact" id="contacto" aria-labelledby="contact-title">
+      <div class="wrap contact-inner">
+        <div class="contact-copy"><p class="eyebrow">Contacto</p><h2 id="contact-title">Veamos PortalDoc<br> con tu centro.</h2><p>Cuéntame cómo trabajáis. Revisaremos las funciones que os interesan y las condiciones para ponerlo en marcha.</p><div class="signature"><span class="signature-mark">DR</span><div><strong>Dani Ruiz</strong><a href="mailto:contacto@daniruiz.com?subject=Demo%20de%20PortalDoc">contacto@daniruiz.com</a></div></div></div>
+        <form id="enquiry-form" class="enquiry-form">
+          <h3>Solicitar una demo</h3>
+          <div class="form-grid"><label>Nombre<input name="name" autocomplete="name" required maxlength="100"></label><label>Centro de formación<input name="centre" autocomplete="organization" required maxlength="150"></label><label>Correo de contacto<input name="email" type="email" autocomplete="email" required maxlength="150"></label><label>Docentes colaboradores<select name="teachers"><option value="Por concretar">Seleccionar</option><option>De 1 a 10</option><option>De 11 a 30</option><option>Más de 30</option></select></label></div>
+          <label>¿Qué quieres organizar?<textarea name="message" rows="3" maxlength="2000"></textarea></label>
+          <label class="form-trap" aria-hidden="true">Sitio web<input name="website" tabindex="-1" autocomplete="off" maxlength="200"></label>
+          <div id="contact-verification"></div>
+          <button class="btn btn--primary" id="enquiry-submit" type="submit" disabled>Enviar consulta</button>
+          <p class="form-note" id="enquiry-note">Dani Ruiz usará estos datos para responder a tu consulta.</p>
+          <p class="form-status" id="enquiry-status" role="status" tabindex="-1" hidden></p>
+          <noscript><p class="form-note">Puedes escribir directamente a <a href="mailto:contacto@daniruiz.com">contacto@daniruiz.com</a>.</p></noscript>
+        </form>
+      </div>
     </section>
   </main>
-  <footer class="container"><a class="brand" href="#"><span class="brand-symbol mini" aria-hidden="true"><i></i></span>Portal<span>Doc</span></a><p>La gestión docente, sin complicaciones.</p><a href="https://daniruiz.com/">Un proyecto de Dani Ruiz <span aria-hidden="true">↗</span></a><small>Vistas recreadas del producto con datos ficticios.</small></footer>
-  <script type="module" src="./portaldoc.js?v=contacto-20261005"></script>
+  <footer class="footer"><div class="wrap footer-inner"><a class="brand" href="#inicio" aria-label="PortalDoc, inicio"><img src="./assets/portaldoc-icono.svg" width="36" height="36" alt=""><span>Portal<span>Doc</span></span></a><p>Gestión docente para centros de formación</p><a class="link" href="https://daniruiz.com/">Un proyecto de Dani Ruiz</a></div></footer>
 </body>
 </html>
