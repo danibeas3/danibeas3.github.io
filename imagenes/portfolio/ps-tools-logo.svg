@@ -1,0 +1,17 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 250 64" fill="none" role="img" aria-labelledby="title desc">
+  <title id="title">psTools</title>
+  <desc id="desc">Logo de psTools: emblema PlayStation azul con barra LED cian junto al nombre psTools.</desc>
+  <g transform="translate(6 10)">
+    <rect x="0" y="0" width="44" height="44" rx="10" fill="#0070D1"/>
+    <path d="M12 31V13h9.2c4.1 0 7.2 2.7 7.2 6.4s-3.1 6.4-7.2 6.4H16.8V31H12zm4.8-9.2h4c1.5 0 2.6-.9 2.6-2.4s-1.1-2.4-2.6-2.4h-4v4.8z" fill="#F1F6FF"/>
+    <circle cx="31.5" cy="30" r="3.4" fill="#38E8FF"/>
+  </g>
+  <text x="62" y="38" fill="#181716" font-family="Segoe UI,Arial,sans-serif" font-size="27" font-weight="800" letter-spacing="-0.5">ps</text>
+  <text x="95" y="38" fill="#0070D1" font-family="Segoe UI,Arial,sans-serif" font-size="27" font-weight="800" letter-spacing="-0.5">Tools</text>
+  <g transform="translate(63 46)">
+    <circle cx="4" cy="4" r="3" fill="#2EE69F"/>
+    <circle cx="14" cy="4" r="3" fill="#FF6EA8"/>
+    <circle cx="24" cy="4" r="3" fill="#0070D1"/>
+    <circle cx="34" cy="4" r="3" fill="#8B7BFF"/>
+  </g>
+</svg>

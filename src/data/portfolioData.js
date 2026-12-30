@@ -98,6 +98,18 @@ export const proyectosPortfolio = [
     githubUrl: "https://github.com/danibeas3/nintendo-lab",
     destacado: true
   },
+  {
+    id: "ps-tools",
+    categoriaId: "software",
+    titulo: "psTools",
+    subtitulo: "Central de herramientas y utilidades web para consolas PlayStation",
+    descripcion: "Lanzadera de utilidades web compatible con el navegador de PS4. Incluye PS4 WebKit Central con hosts GoldHEN actualizados (hasta FW 14.05), filtro por versión y modelo PS4 Pro, guía DNS paso a paso y detección automática de firmware.",
+    tags: ["PS4 WebKit", "GoldHEN", "PlayStation", "Browser PS4"],
+    imagenIlustrada: new URL('../../imagenes/portfolio/ps-tools-logo.svg', import.meta.url).href,
+    demoUrl: "https://pstools.daniruiz.com/",
+    githubUrl: "https://github.com/danibeas3/ps-tools",
+    destacado: true
+  },
 
   // --- PROYECTOS WEB ---
   {

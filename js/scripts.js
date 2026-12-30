@@ -1,4 +1,4 @@
-import { initPortfolioModal } from '../src/js/portfolioModal.js?v=proyectos-20261128-nintendolab';
+import { initPortfolioModal } from '../src/js/portfolioModal.js?v=proyectos-20261230-pstools';
 
 document.addEventListener("DOMContentLoaded", function () {
   // 1. INICIALIZACIÓN DEL VISOR MODAL DE PORTFOLIO
