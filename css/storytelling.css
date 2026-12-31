@@ -1,0 +1,634 @@
+/* ------------------------------
+   STORYTELLING CONTINUO (FLAT)
+   Activado en desktop con prefers-reduced-motion: no-preference
+   mediante la clase html.story-active que gestiona src/js/storytelling.js
+------------------------------ */
+
+/* Por defecto (sin storytelling activo / reduced-motion) */
+.story-backdrop,
+.story-clouds-transition,
+.story-sky-bridge,
+.story-horizon-curtain,
+.story-progress,
+.pc-portal-screen,
+.scroll-cue {
+  display: none;
+}
+
+.esc1-camera {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  width: 100%;
+  min-height: inherit;
+  position: relative;
+}
+
+/* ------------------------------
+   Modo Scrollytelling Desktop
+------------------------------ */
+@media (min-width: 769px) and (prefers-reduced-motion: no-preference) {
+  html.story-active {
+    scroll-behavior: auto;
+  }
+
+  html.story-active .story-track {
+    position: relative;
+    height: 640vh;
+    width: 100%;
+  }
+
+  html.story-active .story-stage {
+    position: sticky;
+    top: 0;
+    width: 100%;
+    height: 100vh;
+    height: 100dvh;
+    overflow: hidden;
+  }
+
+  /* Fondo plano continuo que muta de color entre escenarios */
+  html.story-active .story-backdrop {
+    display: block;
+    position: absolute;
+    inset: 0;
+    z-index: 0;
+    background-color: #E94E5D;
+    pointer-events: none;
+  }
+
+  /* Banco de nubes flat para el ascenso vertical Escenario 2 -> 3 */
+  html.story-active .story-clouds-transition {
+    display: block;
+    position: absolute;
+    inset: 0;
+    z-index: 35;
+    pointer-events: none;
+    overflow: hidden;
+    opacity: 0;
+    visibility: hidden;
+  }
+
+  html.story-active .trans-cloud {
+    position: absolute;
+    height: auto;
+    pointer-events: none;
+    will-change: transform;
+  }
+
+  html.story-active .tc-1 {
+    top: 0;
+    left: -7%;
+    width: clamp(300px, 36vw, 540px);
+    opacity: 0.96;
+  }
+
+  html.story-active .tc-2 {
+    top: 0;
+    right: -8%;
+    width: clamp(340px, 40vw, 600px);
+    opacity: 0.94;
+  }
+
+  html.story-active .tc-3 {
+    top: 0;
+    left: 26%;
+    width: clamp(190px, 22vw, 340px);
+    opacity: 0.9;
+  }
+
+  html.story-active .tc-4 {
+    top: 0;
+    left: 52%;
+    width: clamp(270px, 31vw, 470px);
+    opacity: 0.95;
+  }
+
+  html.story-active .tc-5 {
+    top: 0;
+    left: 8%;
+    width: clamp(175px, 19vw, 290px);
+    opacity: 0.88;
+  }
+
+  /* Puente celeste (luna creciente + estrellas suaves en ascenso 2 -> 3) */
+  html.story-active .story-sky-bridge {
+    display: block;
+    position: absolute;
+    inset: 0;
+    z-index: 25;
+    pointer-events: none;
+    overflow: hidden;
+    opacity: 0;
+  }
+
+  html.story-active .story-moon {
+    display: block;
+    position: absolute;
+    top: 13%;
+    right: 13%;
+    width: 72px;
+    height: 72px;
+    will-change: transform, opacity;
+  }
+
+  html.story-active .bridge-star {
+    position: absolute;
+    width: 8px;
+    height: 8px;
+    border-radius: 50%;
+    background-color: #FFF6E5;
+    opacity: 0.78;
+    will-change: transform, opacity;
+  }
+
+  html.story-active .bs-1 { top: 18%; left: 16%; width: 7px; height: 7px; }
+  html.story-active .bs-2 { top: 28%; left: 32%; width: 5px; height: 5px; }
+  html.story-active .bs-3 { top: 14%; left: 56%; width: 9px; height: 9px; }
+  html.story-active .bs-4 { top: 34%; right: 24%; width: 6px; height: 6px; }
+  html.story-active .bs-5 { top: 22%; right: 34%; width: 5px; height: 5px; }
+  html.story-active .bs-6 { top: 42%; left: 12%; width: 8px; height: 8px; }
+
+  /* Cortina de nubes que se abre hacia los lados en 3 -> 4 */
+  html.story-active .story-horizon-curtain {
+    display: block;
+    position: absolute;
+    inset: 0;
+    z-index: 34;
+    pointer-events: none;
+    overflow: hidden;
+    opacity: 0;
+    visibility: hidden;
+  }
+
+  html.story-active .curtain-cloud {
+    position: absolute;
+    top: 42%;
+    width: clamp(320px, 42vw, 620px);
+    height: auto;
+    opacity: 0.92;
+    will-change: transform, opacity;
+  }
+
+  html.story-active .cc-left { left: 4%; }
+  html.story-active .cc-right { right: 4%; }
+
+  /* Los 5 escenarios apilados sobre el stage fijo */
+  html.story-active #escenario1,
+  html.story-active #escenario2,
+  html.story-active #escenario3,
+  html.story-active #escenario4,
+  html.story-active #escenario5 {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    min-height: 0;
+    overflow: hidden;
+    background-color: transparent;
+    transition: none;
+  }
+
+  html.story-active #escenario1 { z-index: 20; }
+  html.story-active #escenario2 { z-index: 18; }
+  html.story-active #escenario3 { z-index: 16; }
+  html.story-active #escenario4 { z-index: 14; }
+  html.story-active #escenario5 { z-index: 12; }
+
+  /* Cámara sólida del escritorio para el zoom al centro del iMac */
+  html.story-active .esc1-camera {
+    position: absolute;
+    inset: 0;
+    min-height: 0;
+    display: flex;
+    flex-direction: column;
+    background-color: #E94E5D;
+    will-change: transform;
+  }
+
+  html.story-active #escenario1.is-zooming .pc-hover-terminal {
+    opacity: 0 !important;
+  }
+
+  /* Portal plano posicionado exactamente sobre la pantalla cian de pc.png (453x379) */
+  html.story-active .pc-portal-screen {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    position: absolute;
+    left: 3.09%;
+    top: 3.69%;
+    width: 73.29%;
+    height: 49.08%;
+    background-color: #00A9C3;
+    overflow: hidden;
+    opacity: 0;
+    pointer-events: none;
+    border-radius: 2px;
+    padding: 14px 20px;
+  }
+
+  html.story-active .pc-portal-code {
+    position: relative;
+    z-index: 2;
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 5px;
+    font-family: ui-monospace, 'Cascadia Code', 'Fira Code', Menlo, Consolas, monospace;
+    font-size: 11px;
+    line-height: 1.45;
+    color: #FFF6E5;
+    letter-spacing: 0.2px;
+    text-align: left;
+  }
+
+  html.story-active .pc-code-line {
+    display: block;
+    opacity: 0;
+    white-space: nowrap;
+  }
+
+  html.story-active .pc-indent { padding-left: 14px; }
+  html.story-active .pc-indent-2 { padding-left: 28px; color: #E2FAFD; }
+
+  html.story-active .pc-portal-sky {
+    position: absolute;
+    inset: 0;
+    z-index: 3;
+    background-color: #59BCB3;
+    opacity: 0;
+    pointer-events: none;
+    overflow: hidden;
+  }
+
+  /* Indicador minimalista de scroll en Escenario 1 */
+  html.story-active .scroll-cue {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    position: absolute;
+    bottom: 14px;
+    left: 50%;
+    transform: translateX(-50%);
+    z-index: 30;
+    padding: 7px 16px;
+    border-radius: 999px;
+    background-color: rgba(255, 246, 229, 0.86);
+    border: 1px solid rgba(33, 25, 35, 0.14);
+    color: #211923;
+    font-family: 'Champagne', sans-serif;
+    font-size: 0.92rem;
+    font-weight: bold;
+    letter-spacing: 0.3px;
+    pointer-events: none;
+  }
+
+  html.story-active .scroll-cue-arrow {
+    display: inline-block;
+    animation: storyCueBounce 1.8s ease-in-out infinite;
+  }
+
+  @keyframes storyCueBounce {
+    0%, 100% { transform: translateY(0); }
+    50% { transform: translateY(4px); }
+  }
+
+  /* =====================================================
+     FIX CRÍTICO DE CENTRADO 1:1 CON EL ORIGINAL
+     Neutralizamos CSS transform en elementos que GSAP centra
+     con xPercent/yPercent para evitar el doble desplazamiento.
+  ===================================================== */
+  html.story-active #escenario2 .container {
+    height: 100%;
+    padding-top: 90px;
+    padding-bottom: 0;
+    position: relative;
+  }
+
+  html.story-active #escenario2 .bloques {
+    position: relative;
+    z-index: 4;
+  }
+
+  html.story-active #escenario2 #montañas {
+    transform: none;
+    will-change: transform, opacity;
+  }
+
+  html.story-active #escenario2 .bloques li {
+    will-change: transform, opacity;
+  }
+
+  /* Escenario 3: constelación "dR" exactamente centrada como en daniruiz.com */
+  html.story-active #escenario3 .estrellas-contenedor {
+    transform: none;
+    will-change: transform, opacity, clip-path;
+  }
+
+  html.story-active #escenario3 .circulo-wrapper {
+    will-change: transform, opacity;
+  }
+
+  /* Escenario 4: separar animación de flotación de los transforms GSAP de .globo-item */
+  html.story-active #escenario4 .container {
+    height: 100%;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    padding-top: 60px;
+    padding-bottom: 90px;
+  }
+
+  html.story-active #escenario4 .globos-wrapper {
+    margin-top: 0;
+  }
+
+  html.story-active #escenario4 .globo-item {
+    will-change: transform, opacity;
+  }
+
+  html.story-active #escenario4 .globo-item.flotacion1,
+  html.story-active #escenario4 .globo-item.flotacion2,
+  html.story-active #escenario4 .globo-item.flotacion3,
+  html.story-active #escenario4 .globo-item.flotacion4 {
+    animation: none;
+  }
+
+  html.story-active #escenario4 .globo-item.flotacion1 .globo-graphic {
+    animation: flotarGlobo 4s ease-in-out infinite alternate;
+  }
+  html.story-active #escenario4 .globo-item.flotacion2 .globo-graphic {
+    animation: flotarGlobo 4.8s ease-in-out infinite alternate 0.5s;
+  }
+  html.story-active #escenario4 .globo-item.flotacion3 .globo-graphic {
+    animation: flotarGlobo 4.2s ease-in-out infinite alternate 1s;
+  }
+  html.story-active #escenario4 .globo-item.flotacion4 .globo-graphic {
+    animation: flotarGlobo 5.2s ease-in-out infinite alternate 1.5s;
+  }
+
+  html.story-active #escenario4 .sierra-fondo {
+    will-change: transform, opacity;
+  }
+
+  /* Escenario 5: GSAP controla ráfagas con yPercent: -50 sin doble transform */
+  html.story-active #escenario5 .container {
+    height: 100%;
+    display: flex;
+    align-items: center;
+    padding-top: 64px;
+    padding-bottom: 58px;
+  }
+
+  html.story-active #escenario5 .formulario-contacto {
+    margin-top: 0;
+    will-change: transform, opacity;
+  }
+
+  html.story-active #escenario5 .rafaga-wrap-2,
+  html.story-active #escenario5 .rafaga-wrap-3 {
+    transform: none;
+    will-change: transform, opacity;
+  }
+
+  html.story-active #escenario5 .esc5-sol,
+  html.story-active #escenario5 .esc5-cordillera-fondo,
+  html.story-active #escenario5 .esc5-pajaros,
+  html.story-active #escenario5 .esc5-pinos,
+  html.story-active #escenario5 .esc5-footer,
+  html.story-active #escenario5 .montana-peque1,
+  html.story-active #escenario5 .montana-peque2,
+  html.story-active #escenario5 .montana-grande {
+    will-change: transform, opacity;
+  }
+
+  /* Ajuste proporcional (sin deformar solapes) solo en pantallas muy bajas */
+  @media (max-height: 760px) {
+    html.story-active #escenario5 .formulario-contacto {
+      padding: 1.35rem 1.7rem 1.15rem;
+      gap: 0.9rem;
+    }
+
+    html.story-active #escenario5 .formulario-contacto form {
+      gap: 0.85rem;
+    }
+
+    html.story-active #escenario5 textarea {
+      height: 58px;
+    }
+
+    html.story-active #escenario5 .contacto-canales {
+      padding-top: 0.7rem;
+    }
+  }
+
+  @media (max-height: 700px) {
+    html.story-active #escenario2 .bloques img {
+      width: 146px;
+      height: 146px;
+    }
+
+    html.story-active #escenario2 .bloques h3 {
+      margin-top: 0.65rem;
+      font-size: 1.35rem;
+    }
+
+    html.story-active #escenario2 .bloques p {
+      font-size: 0.92rem;
+    }
+
+    html.story-active #escenario3 .contenido-escenario3 {
+      transform: translate(-50%, -50%) scale(0.88);
+    }
+  }
+
+  /* Raíl lateral de progreso y navegación por capítulos */
+  html.story-active .story-progress {
+    --story-ink: #211923;
+    position: fixed;
+    right: 22px;
+    top: 50%;
+    transform: translateY(-50%);
+    z-index: 950;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 18px;
+    padding: 8px 4px;
+    color: var(--story-ink);
+    transition: opacity 0.2s ease;
+  }
+
+  html.story-active .story-progress[data-theme="escenario2"] { --story-ink: #1F4037; }
+  html.story-active .story-progress[data-theme="escenario3"] { --story-ink: #F9A8D4; }
+  html.story-active .story-progress[data-theme="escenario4"] { --story-ink: #591572; }
+  html.story-active .story-progress[data-theme="escenario5"] { --story-ink: #7A3B18; }
+  html.story-active body:has(#escenario4.modo-oscuro) .story-progress[data-theme="escenario4"] {
+    --story-ink: #FFF6E5;
+  }
+
+  html.story-active .story-progress-rail {
+    position: absolute;
+    top: 12px;
+    bottom: 12px;
+    left: 50%;
+    transform: translateX(-50%);
+    width: 2px;
+    background-color: color-mix(in srgb, var(--story-ink) 24%, transparent);
+    border-radius: 2px;
+    pointer-events: none;
+  }
+
+  html.story-active .story-progress-fill {
+    width: 100%;
+    height: 100%;
+    background-color: var(--story-ink);
+    border-radius: 2px;
+    transform-origin: top center;
+    transform: scaleY(0);
+    transition: background-color 0.3s ease;
+  }
+
+  html.story-active .story-dot {
+    position: relative;
+    z-index: 1;
+    width: 12px;
+    height: 12px;
+    border-radius: 50%;
+    background-color: var(--story-ink);
+    opacity: 0.35;
+    transition: transform 0.25s ease, opacity 0.25s ease, background-color 0.3s ease;
+    outline-offset: 4px;
+  }
+
+  html.story-active .story-dot:hover,
+  html.story-active .story-dot:focus-visible {
+    opacity: 0.9;
+    transform: scale(1.25);
+  }
+
+  html.story-active .story-dot:focus-visible {
+    outline: 2px solid var(--story-ink);
+  }
+
+  html.story-active .story-dot.active {
+    opacity: 1;
+    transform: scale(1.38);
+  }
+
+  html.story-active .story-dot-label {
+    position: absolute;
+    right: 22px;
+    top: 50%;
+    transform: translateY(-50%) translateX(6px);
+    padding: 3px 9px;
+    border-radius: 999px;
+    background-color: var(--story-ink);
+    color: #FFF6E5;
+    font-family: 'Champagne', sans-serif;
+    font-size: 0.8rem;
+    font-weight: bold;
+    white-space: nowrap;
+    opacity: 0;
+    pointer-events: none;
+    transition: opacity 0.2s ease, transform 0.2s ease;
+  }
+
+  html.story-active .story-progress[data-theme="escenario3"] .story-dot-label,
+  html.story-active body:has(#escenario4.modo-oscuro) .story-progress[data-theme="escenario4"] .story-dot-label {
+    color: #2B213A;
+  }
+
+  html.story-active .story-dot:hover .story-dot-label,
+  html.story-active .story-dot:focus-visible .story-dot-label {
+    opacity: 1;
+    transform: translateY(-50%) translateX(0);
+  }
+
+  html.story-active body:has(#portfolio-modal.active) .story-progress {
+    opacity: 0;
+    pointer-events: none;
+  }
+}
+
+/* ------------------------------
+   Móvil (<= 768px): Portal PC ligero y animaciones táctiles sin recortes
+------------------------------ */
+@media (max-width: 768px) and (prefers-reduced-motion: no-preference) {
+  .pc-portal-screen {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    position: absolute;
+    left: 3.09%;
+    top: 3.69%;
+    width: 73.29%;
+    height: 49.08%;
+    background-color: #00A9C3;
+    overflow: hidden;
+    opacity: 0;
+    pointer-events: none;
+    border-radius: 2px;
+    padding: 6px 8px;
+  }
+
+  .pc-portal-code {
+    position: relative;
+    z-index: 2;
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 2px;
+    font-family: ui-monospace, 'Cascadia Code', 'Fira Code', Menlo, Consolas, monospace;
+    font-size: 7.5px;
+    line-height: 1.3;
+    color: #FFF6E5;
+    text-align: left;
+  }
+
+  .pc-code-line {
+    display: block;
+    white-space: nowrap;
+  }
+
+  .pc-indent { padding-left: 8px; }
+  .pc-indent-2 { padding-left: 16px; color: #E2FAFD; }
+
+  .pc-portal-sky {
+    position: absolute;
+    inset: 0;
+    z-index: 3;
+    background-color: #59BCB3;
+    opacity: 0;
+    overflow: hidden;
+  }
+
+  #escenario4 .globo-item {
+    animation: none !important;
+  }
+  #escenario4 .globo-item.flotacion1 .globo-graphic {
+    animation: flotarGlobo 4s ease-in-out infinite alternate;
+  }
+  #escenario4 .globo-item.flotacion2 .globo-graphic {
+    animation: flotarGlobo 4.8s ease-in-out infinite alternate 0.5s;
+  }
+  #escenario4 .globo-item.flotacion3 .globo-graphic {
+    animation: flotarGlobo 4.2s ease-in-out infinite alternate 1s;
+  }
+  #escenario4 .globo-item.flotacion4 .globo-graphic {
+    animation: flotarGlobo 5.2s ease-in-out infinite alternate 1.5s;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .story-backdrop,
+  .story-clouds-transition,
+  .story-sky-bridge,
+  .story-horizon-curtain,
+  .story-progress,
+  .pc-portal-screen,
+  .scroll-cue {
+    display: none !important;
+  }
+}

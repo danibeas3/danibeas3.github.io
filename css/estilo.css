@@ -35,7 +35,7 @@ html {
 body {
   height: 100%;
   font-family: 'Champagne', sans-serif;
-  overflow-x: hidden;
+  overflow-x: clip;
 }
 img {
   max-width: 100%;
@@ -458,16 +458,55 @@ body:has(#escenario4.modo-oscuro) .main-header[data-theme="escenario4"] { --menu
 }
 
 /* ------------------------------
-   Animaciones hover por sprites
+   Animaciones hover por sprites y pantalla de código del PC
 ------------------------------ */
-#pc:hover {
-  background-image: url('../imagenes/pc_encendido.png');
-  animation: animacionPC 2s steps(4) infinite;
+.pc-hover-terminal {
+  position: absolute;
+  left: 3.09%;
+  top: 3.69%;
+  width: 73.29%;
+  height: 49.08%;
+  background-color: #00A9C3;
+  border-radius: 2px;
+  padding: 16px 20px;
+  overflow: hidden;
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 0.25s ease;
+  z-index: 2;
+  display: flex;
+  align-items: flex-start;
+  justify-content: flex-start;
 }
-@keyframes animacionPC {
-  from { background-position-y: 0; }
-  to { background-position-y: -1516px; }
+
+.pc-hover-terminal.active {
+  opacity: 1;
 }
+
+.pc-hover-code {
+  margin: 0;
+  font-family: ui-monospace, 'Cascadia Code', 'Fira Code', Menlo, Consolas, monospace;
+  font-size: 12px;
+  line-height: 1.42;
+  color: #FFF6E5;
+  white-space: pre;
+  text-align: left;
+  letter-spacing: 0.15px;
+}
+
+.pc-hover-terminal.active .pc-hover-code::after {
+  content: '▍';
+  display: inline-block;
+  margin-left: 2px;
+  color: #FFF6E5;
+  animation: pcCursorBlink 0.9s steps(1) infinite;
+}
+
+@keyframes pcCursorBlink {
+  0%, 49% { opacity: 1; }
+  50%, 100% { opacity: 0; }
+}
+
 #iphone:hover {
   background-image: url('../imagenes/iphone_encendido2.png');
   background-size: 40px 320px;
@@ -534,6 +573,13 @@ body:has(#escenario4.modo-oscuro) .main-header[data-theme="escenario4"] { --menu
 .bloques img {
   width: 178px;
   height: 178px;
+  transition: transform 0.28s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+@media (hover: hover) {
+  .bloques li:hover img {
+    transform: translateY(-6px) scale(1.06) rotate(-3deg);
+  }
 }
 
 .bloques h3 {
@@ -862,6 +908,7 @@ body:has(#escenario4.modo-oscuro) .main-header[data-theme="escenario4"] { --menu
   border: 2px dashed #B6C0CA;
   border-radius: 50%;
   animation: girar 14s ease-in-out infinite alternate;
+  transition: border-color 0.3s ease;
 }
 
 /* Animaciones de rotación */
@@ -890,6 +937,72 @@ body:has(#escenario4.modo-oscuro) .main-header[data-theme="escenario4"] { --menu
   padding: 1rem 0.8rem;
   text-align: center;
   box-sizing: border-box;
+  transition: transform 0.3s cubic-bezier(0.22, 1, 0.36, 1), background-color 0.3s ease;
+}
+
+@media (hover: hover) {
+  .circulo-wrapper:hover .circulo.interior {
+    transform: scale(1.04);
+  }
+  .circulo-wrapper:hover .circulo.borde {
+    border-color: #FFF6E5;
+  }
+}
+
+/* === DETALLES CÓSMICOS FLAT EN MÁRGENES (ESCENARIO 3) === */
+.esc3-decor {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  z-index: 2;
+  overflow: hidden;
+}
+
+.esc3-planet {
+  position: absolute;
+  height: auto;
+  opacity: 0.9;
+}
+
+.esc3-planet-saturn {
+  top: 16%;
+  left: 6%;
+  width: clamp(82px, 8vw, 114px);
+  animation: esc3FloatA 8s ease-in-out infinite alternate;
+}
+
+.esc3-planet-small {
+  bottom: 13%;
+  right: 7%;
+  width: clamp(66px, 6.5vw, 88px);
+  animation: esc3FloatB 10s ease-in-out infinite alternate;
+}
+
+@keyframes esc3FloatA {
+  0%   { transform: translateY(0) rotate(-3deg); }
+  100% { transform: translateY(-12px) rotate(3deg); }
+}
+
+@keyframes esc3FloatB {
+  0%   { transform: translateY(0) rotate(0deg); }
+  100% { transform: translateY(10px) rotate(8deg); }
+}
+
+.esc3-sparkle {
+  position: absolute;
+  opacity: 0.72;
+  animation: esc3Twinkle 4.2s ease-in-out infinite;
+}
+
+.esc3-sparkle.sp-1 { top: 24%; right: 11%; animation-delay: 0s; }
+.esc3-sparkle.sp-2 { bottom: 20%; left: 10%; animation-delay: 1.1s; }
+.esc3-sparkle.sp-3 { top: 56%; left: 5%; animation-delay: 2.2s; }
+.esc3-sparkle.sp-4 { top: 38%; right: 6%; animation-delay: 0.7s; }
+.esc3-sparkle.sp-5 { bottom: 28%; right: 16%; animation-delay: 1.8s; }
+
+@keyframes esc3Twinkle {
+  0%, 100% { transform: scale(0.75) rotate(0deg); opacity: 0.45; }
+  50%      { transform: scale(1.15) rotate(12deg); opacity: 0.92; }
 }
 
 /* Interior del círculo grande */
@@ -1070,6 +1183,83 @@ body:has(#escenario4.modo-oscuro) .main-header[data-theme="escenario4"] { --menu
   pointer-events: none;
 }
 
+/* === ASTRO FLAT (SOL DE DÍA / LUNA DE NOCHE) SINCRONIZADO CON LA HORA === */
+.esc4-celestial {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  z-index: 1;
+  overflow: hidden;
+}
+
+.esc4-sun,
+.esc4-moon {
+  position: absolute;
+  height: auto;
+  transition: top 1.2s ease, left 1.2s ease, right 1.2s ease, opacity 0.8s ease;
+}
+
+.esc4-sun {
+  top: 13%;
+  right: 12%;
+  width: clamp(72px, 7vw, 96px);
+  display: block;
+  animation: esc4SunPulse 7s ease-in-out infinite alternate;
+}
+
+.esc4-moon {
+  top: 14%;
+  right: 11%;
+  width: clamp(64px, 6vw, 84px);
+  display: none;
+  animation: esc4MoonFloat 8s ease-in-out infinite alternate;
+}
+
+#escenario4[data-franja="amanecer"] .esc4-sun {
+  top: 26%;
+  right: auto;
+  left: 11%;
+}
+
+#escenario4[data-franja="manana"] .esc4-sun {
+  top: 15%;
+  right: auto;
+  left: 16%;
+}
+
+#escenario4[data-franja="mediodia"] .esc4-sun {
+  top: 11%;
+  right: 14%;
+}
+
+#escenario4[data-franja="tarde"] .esc4-sun {
+  top: 16%;
+  right: 11%;
+}
+
+#escenario4[data-franja="atardecer"] .esc4-sun {
+  top: 27%;
+  right: 10%;
+}
+
+#escenario4.modo-oscuro .esc4-sun {
+  display: none;
+}
+
+#escenario4.modo-oscuro .esc4-moon {
+  display: block;
+}
+
+@keyframes esc4SunPulse {
+  0%   { transform: scale(0.97); }
+  100% { transform: scale(1.04); }
+}
+
+@keyframes esc4MoonFloat {
+  0%   { transform: translateY(0) rotate(-3deg); }
+  100% { transform: translateY(-8px) rotate(3deg); }
+}
+
 /* --------------------------------------------------
    NUBES FLOTANTES – Fondo decorativo
    Autor: Dani Ruiz
@@ -1235,63 +1425,189 @@ body:has(#escenario4.modo-oscuro) .main-header[data-theme="escenario4"] { --menu
 
 
 /* --------------------------------------------------
-   ESCENARIO 5 – Estilo completo
+   ESCENARIO 5 – Estilo completo (Paisaje 3 planos + Postal)
    Autor: Dani Ruiz
 -------------------------------------------------- */
 
+/* Plano 0: Sol cálido, cordillera arena y pajaritos lejanos */
+.esc5-sol {
+  position: absolute;
+  right: 14%;
+  bottom: 40%;
+  width: clamp(88px, 8.5vw, 120px);
+  pointer-events: none;
+  z-index: 0;
+  animation: esc5SolPulse 8s ease-in-out infinite alternate;
+}
+
+.esc5-sol svg {
+  width: 100%;
+  height: auto;
+  display: block;
+}
+
+@keyframes esc5SolPulse {
+  0%   { transform: scale(0.97); }
+  100% { transform: scale(1.04); }
+}
+
+.esc5-cordillera-fondo {
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  width: 100%;
+  height: clamp(140px, 25vh, 240px);
+  pointer-events: none;
+  z-index: 0;
+}
+
+.esc5-pajaros {
+  position: absolute;
+  right: calc(16% + 59px);
+  bottom: 525px;
+  width: 340px;
+  height: 150px;
+  pointer-events: none;
+  z-index: 3;
+}
+
+.esc5-pajaro {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  margin-left: -16px;
+  margin-top: -8px;
+  overflow: visible;
+}
+
+.esc5-pajaro-1 {
+  animation: esc5OrbitaPico1 11s linear infinite;
+}
+
+.esc5-pajaro-2 {
+  opacity: 0.85;
+  animation: esc5OrbitaPico2 13.5s linear infinite;
+  animation-delay: -3.8s;
+}
+
+.esc5-pajaro-3 {
+  opacity: 0.7;
+  animation: esc5OrbitaPico3 16s linear infinite;
+  animation-delay: -8.2s;
+}
+
+/* Órbita elíptica suave rodeando el pico superior de la montaña grande */
+@keyframes esc5OrbitaPico1 {
+  0%   { transform: translate(-120px, 18px) scale(0.95) rotate(-8deg); opacity: 0.9; }
+  25%  { transform: translate(0px, -42px) scale(0.76) rotate(4deg); opacity: 0.58; }
+  50%  { transform: translate(120px, 12px) scale(0.96) rotate(10deg); opacity: 0.9; }
+  75%  { transform: translate(6px, 46px) scale(1.12) rotate(-5deg); opacity: 1; }
+  100% { transform: translate(-120px, 18px) scale(0.95) rotate(-8deg); opacity: 0.9; }
+}
+
+@keyframes esc5OrbitaPico2 {
+  0%   { transform: translate(-95px, -6px) scale(0.86) rotate(-6deg); opacity: 0.82; }
+  25%  { transform: translate(8px, -54px) scale(0.7) rotate(6deg); opacity: 0.52; }
+  50%  { transform: translate(102px, 4px) scale(0.9) rotate(8deg); opacity: 0.84; }
+  75%  { transform: translate(-8px, 32px) scale(1.04) rotate(-4deg); opacity: 0.92; }
+  100% { transform: translate(-95px, -6px) scale(0.86) rotate(-6deg); opacity: 0.82; }
+}
+
+@keyframes esc5OrbitaPico3 {
+  0%   { transform: translate(-72px, 24px) scale(0.8) rotate(-5deg); opacity: 0.72; }
+  25%  { transform: translate(-10px, -30px) scale(0.65) rotate(5deg); opacity: 0.45; }
+  50%  { transform: translate(80px, 20px) scale(0.84) rotate(7deg); opacity: 0.75; }
+  75%  { transform: translate(14px, 52px) scale(0.95) rotate(-6deg); opacity: 0.85; }
+  100% { transform: translate(-72px, 24px) scale(0.8) rotate(-5deg); opacity: 0.72; }
+}
+
 /* -----------------------------------------------
-   Montañas del Escenario 5
+   Montañas del Escenario 5 (3 picos escalonados)
 -------------------------------------------------- */
 .montanas-escenario5 {
   position: absolute;
   bottom: 0;
   right: 0;
-  width: 60%;
+  width: 66%;
   height: 100%;
   pointer-events: none;
-  z-index: 0;
+  z-index: 1;
 }
 
 .montanas-escenario5 .montana {
   position: absolute;
   bottom: 0;
   height: auto;
-  max-height: 90vh;
+  max-height: 88vh;
 }
 
 .montana-peque1 {
-  right: 65%;
-  width: 240px;
+  right: 54%;
+  width: 225px;
   z-index: 1;
 }
 
 .montana-peque2 {
-  right: 20%;
-  width: 240px;
+  right: 3%;
+  width: 265px;
   z-index: 1;
 }
 
 .montana-grande {
   position: absolute;
   bottom: 0;
-  right: 21%;
-  width: 450px;
-  z-index: 3;
+  right: 16%;
+  width: 425px;
+  z-index: 2;
   pointer-events: none;
+}
+
+/* Plano 2: Pinos geométricos flat con brisa sutil */
+.esc5-pinos {
+  position: absolute;
+  bottom: 0;
+  right: 2%;
+  width: clamp(420px, 50vw, 720px);
+  height: auto;
+  pointer-events: none;
+  z-index: 3;
+}
+
+.esc5-pino {
+  transform-box: fill-box;
+  transform-origin: center bottom;
+}
+
+.esc5-pino.pino-a {
+  animation: esc5PinoBrisa 5.5s ease-in-out infinite alternate;
+}
+
+.esc5-pino.pino-b {
+  animation: esc5PinoBrisa 6.8s ease-in-out infinite alternate 1.1s;
+}
+
+.esc5-pino.pino-c {
+  animation: esc5PinoBrisa 4.9s ease-in-out infinite alternate 0.6s;
+}
+
+@keyframes esc5PinoBrisa {
+  0%   { transform: rotate(-1.4deg); }
+  100% { transform: rotate(1.6deg); }
 }
 
 
 /* -----------------------------------------------
-   Nubes de esquina – Escenario 5
+   Nubes de esquina – Escenario 5 (solo móvil; en escritorio mandan los pinos y nubes en vuelo)
 -------------------------------------------------- */
 .nubes-esquinas-escenario5 {
+  display: none;
   position: absolute;
   bottom: 0;
   left: 0;
   width: 100%;
   height: 100%;
   pointer-events: none;
-  z-index: 2; /* Encima de montañas, debajo del formulario */
+  z-index: 2;
 }
 
 .nube-esquina {
@@ -1310,87 +1626,146 @@ body:has(#escenario4.modo-oscuro) .main-header[data-theme="escenario4"] { --menu
 .nube-esquina-derecha {
   bottom: 0;
   right: 0;
-  width: 320px;
+  width: 280px;
 }
 
 /* -----------------------------------------------
-   Nube flotante media – Escenario 5
+   Nubes flotantes en movimiento – Escenario 5
 -------------------------------------------------- */
 .nube-media-esc5 {
   position: absolute;
   bottom: 280px;
-  right: 50%;
-  width: 90px;
+  right: 48%;
+  width: 94px;
   opacity: 0.9;
-  z-index: 0; /* Por encima de montañas pequeñas, pero debajo de la grande */
-  animation: nube-flotar-horizontal 15s ease-in-out infinite alternate;
+  z-index: 1;
+  pointer-events: none;
+  animation: nube-flotar-horizontal 18s ease-in-out infinite alternate;
+}
+
+.nube-alta-esc5 {
+  position: absolute;
+  top: 24%;
+  right: 6%;
+  width: 76px;
+  opacity: 0.72;
+  z-index: 1;
+  pointer-events: none;
+  animation: nube-alta-flotar 22s ease-in-out infinite alternate;
 }
 
 @keyframes nube-flotar-horizontal {
   0%   { transform: translateX(0); }
-  100% { transform: translateX(700px); }
+  100% { transform: translateX(460px); }
+}
+
+@keyframes nube-alta-flotar {
+  0%   { transform: translateX(0); }
+  100% { transform: translateX(-340px); }
 }
 
 /* -----------------------------------------------
-   Ráfaga 2 – Escenario 5
+   Ráfagas de viento animadas – Escenario 5
+   (El contenedor .rafaga-wrap controla entrada GSAP; la <img> conserva el movimiento continuo)
 -------------------------------------------------- */
-.rafaga {
+.rafaga-wrap {
   position: absolute;
-  opacity: 0.6;
+  pointer-events: none;
+  z-index: 3;
+  transform: translateY(-50%);
+}
+
+.rafaga-wrap-2 {
+  top: 65%;
+  right: 0;
+  width: 450px;
+}
+
+.rafaga-wrap-3 {
+  top: 52%;
+  left: 0;
+  width: 450px;
+}
+
+.rafaga {
+  width: 100%;
+  height: auto;
+  opacity: 0.62;
   pointer-events: none;
 }
 
 .rafaga2 {
-  top: 65%;
-  right: 0;
-  width: 450px;
-  z-index: 2;
-  transform: translateY(-50%);
-  animation: rafaga-flotar 5s ease-in-out infinite alternate;
-  animation-delay: 2s; /* ⏱️ se retrasa 1 segundo */
+  animation: rafaga-flotar 5.2s ease-in-out infinite alternate;
+  animation-delay: 1s;
 }
 
 @keyframes rafaga-flotar {
-  0%   { transform: translateY(-50%) translateX(0); }
-  100% { transform: translateY(-50%) translateX(150px); }
+  0%   { transform: translateX(0); }
+  100% { transform: translateX(130px); }
 }
 
-/* -----------------------------------------------
-   Ráfaga 3 – Escenario 5 (lado izquierdo)
--------------------------------------------------- */
 .rafaga3 {
-  position: absolute;
-  top: 52%;
-  left: 0;
-  width: 450px;
-  opacity: 0.6;
-  z-index: 2;
-  transform: translateY(-50%);
-  pointer-events: none;
   animation: rafaga3-flotar 6s ease-in-out infinite alternate;
-  animation-delay: 0s; /* ⏱️ comienza inmediatamente */
 }
 
 @keyframes rafaga3-flotar {
-  0%   { transform: translateY(-50%) translateX(0); }
-  100% { transform: translateY(-50%) translateX(-160px); }
+  0%   { transform: translateX(0); }
+  100% { transform: translateX(-140px); }
 }
 
 /* -----------------------------------------------
-   Formulario de contacto – Escenario 5
+   Formulario de contacto estilo Postal – Escenario 5
 -------------------------------------------------- */
 .formulario-contacto {
+  position: relative;
   flex: 1;
-  max-width: 450px;
+  max-width: 500px;
   display: flex;
   flex-direction: column;
-  align-items: flex-start;
+  align-items: stretch;
   justify-content: center;
-  gap: 2.5rem;
+  gap: 1.25rem;
   color: #6D4C41;
-  padding-left: 2rem;
-  margin-top: 80px;
-  z-index: 4;
+  background-color: #FAF5EE;
+  border: 2px solid #E2D5C7;
+  border-radius: 18px;
+  box-shadow: 0 10px 0 -4px #E4D7CA;
+  padding: 1.75rem 2rem 1.45rem;
+  margin-top: 32px;
+  z-index: 5;
+}
+
+.postal-sello {
+  position: absolute;
+  top: 16px;
+  right: 18px;
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  pointer-events: none;
+}
+
+.postal-matasellos {
+  opacity: 0.72;
+}
+
+.postal-sello-marco {
+  padding: 3px;
+  background-color: #FAF5EE;
+  border: 1.5px dashed #C7A88C;
+  border-radius: 4px;
+  transform: rotate(4deg);
+}
+
+.postal-sello-marco svg {
+  display: block;
+}
+
+.contacto-cabecera {
+  padding-right: 92px;
+  display: flex;
+  flex-direction: column;
+  gap: 0.35rem;
 }
 
 .formulario-contacto img {
@@ -1399,25 +1774,32 @@ body:has(#escenario4.modo-oscuro) .main-header[data-theme="escenario4"] { --menu
 }
 
 .formulario-contacto h2 {
-  font-size: 1.8rem;
+  font-size: 1.65rem;
   font-weight: bold;
   color: #6D4C41;
   font-family: 'Champagne', sans-serif;
-  text-align: center;
-  align-self: center;
+  text-align: left;
+  letter-spacing: 0.5px;
 }
 
+.contacto-subtitulo {
+  font-size: 0.96rem;
+  line-height: 1.4;
+  color: #7D6255;
+  font-family: 'Champagne', sans-serif;
+  font-weight: bold;
+}
 
 .formulario-contacto form {
   display: flex;
   flex-direction: column;
   width: 100%;
-  gap: 2rem;
+  gap: 1.2rem;
 }
 
 .fila-input {
   display: flex;
-  gap: 2rem;
+  gap: 1.5rem;
 }
 
 .campo-contacto {
@@ -1426,15 +1808,18 @@ body:has(#escenario4.modo-oscuro) .main-header[data-theme="escenario4"] { --menu
   min-width: 0;
   width: 100%;
   font-family: 'Champagne', sans-serif;
+  font-size: 0.95rem;
+  font-weight: bold;
+  color: #6D4C41;
 }
 
 /* Estilos unificados con animación de focus */
 .formulario-contacto input,
 .formulario-contacto textarea {
   width: 100%;
-  padding: 0.5rem 0;
+  padding: 0.42rem 0;
   border: none;
-  border-bottom: 1px solid #6D4C41;
+  border-bottom: 1.5px solid #BFA995;
   background-color: transparent;
   font-family: 'Champagne', sans-serif;
   font-size: 1rem;
@@ -1452,7 +1837,15 @@ body:has(#escenario4.modo-oscuro) .main-header[data-theme="escenario4"] { --menu
 
 textarea {
   resize: none;
-  height: 90px;
+  height: 72px;
+}
+
+.contacto-acciones {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  gap: 1rem;
+  align-self: flex-start;
 }
 
 button[type="submit"] {
@@ -1465,12 +1858,174 @@ button[type="submit"] {
   font-family: 'Champagne', sans-serif;
   font-size: 1rem;
   cursor: pointer;
-  transition: background 0.3s ease;
+  transition: background 0.3s ease, transform 0.2s ease;
   align-self: flex-start;
 }
 
 button[type="submit"]:hover {
   background-color: #6B4024;
+  transform: translateY(-1px);
+}
+
+.contacto-avion-papel {
+  position: absolute;
+  left: 118px;
+  top: 2px;
+  width: 40px;
+  height: 40px;
+  opacity: 0;
+  pointer-events: none;
+  transform: translate(0, 0) scale(0.75) rotate(-10deg);
+}
+
+.contacto-avion-papel.volando {
+  animation: vueloAvionPapel 1.55s cubic-bezier(0.22, 0.8, 0.36, 1) forwards;
+}
+
+@keyframes vueloAvionPapel {
+  0% {
+    opacity: 0;
+    transform: translate(0, 6px) scale(0.65) rotate(-12deg);
+  }
+  15% {
+    opacity: 1;
+    transform: translate(34px, -14px) scale(1) rotate(-6deg);
+  }
+  55% {
+    opacity: 1;
+    transform: translate(210px, -95px) scale(1.06) rotate(-18deg);
+  }
+  100% {
+    opacity: 0;
+    transform: translate(430px, -210px) scale(0.72) rotate(-24deg);
+  }
+}
+
+/* Canales directos rápidos debajo del formulario */
+.contacto-canales {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.55rem;
+  padding-top: 0.95rem;
+  border-top: 1px dashed #DFCFC0;
+}
+
+.canal-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.42rem;
+  padding: 0.42rem 0.78rem;
+  border-radius: 999px;
+  border: 1.5px solid #DFCFC0;
+  background-color: #F3EAE0;
+  color: #6D4C41;
+  font-family: 'Champagne', sans-serif;
+  font-size: 0.88rem;
+  font-weight: bold;
+  cursor: pointer;
+  transition: background-color 0.2s ease, border-color 0.2s ease, color 0.2s ease, transform 0.2s ease;
+}
+
+.canal-pill:hover,
+.canal-pill:focus-visible {
+  background-color: #8D5D3A;
+  border-color: #8D5D3A;
+  color: #FFF6E5;
+  transform: translateY(-1px);
+  outline: none;
+}
+
+.canal-pill:focus-visible {
+  outline: 2px solid #6B4024;
+  outline-offset: 2px;
+}
+
+.canal-badge {
+  display: inline-block;
+  padding: 1px 7px;
+  border-radius: 999px;
+  background-color: #E7D6C5;
+  color: #6D4C41;
+  font-size: 0.74rem;
+  transition: background-color 0.2s ease, color 0.2s ease;
+}
+
+.canal-pill:hover .canal-badge,
+.canal-pill:focus-visible .canal-badge {
+  background-color: rgba(255, 246, 229, 0.22);
+  color: #FFF6E5;
+}
+
+.canal-email.copiado {
+  background-color: #566C60;
+  border-color: #566C60;
+  color: #FFF6E5;
+}
+
+.canal-email.copiado .canal-badge {
+  background-color: rgba(255, 246, 229, 0.22);
+  color: #FFF6E5;
+}
+
+/* Cierre minimalista del viaje */
+.esc5-footer {
+  position: absolute;
+  bottom: 14px;
+  left: 0;
+  width: 100%;
+  z-index: 6;
+  pointer-events: none;
+}
+
+.esc5-footer-inner {
+  width: 90%;
+  max-width: 1200px;
+  margin: 0 auto;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 1rem;
+  pointer-events: auto;
+}
+
+.esc5-copy {
+  padding: 0.35rem 0.8rem;
+  border-radius: 999px;
+  background-color: rgba(250, 245, 238, 0.86);
+  color: #6D4C41;
+  font-family: 'Champagne', sans-serif;
+  font-size: 0.88rem;
+  font-weight: bold;
+}
+
+.btn-volver-inicio {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
+  padding: 0.42rem 0.95rem;
+  border-radius: 999px;
+  background-color: #FAF5EE;
+  border: 1.5px solid #D8C7B6;
+  color: #6D4C41;
+  font-family: 'Champagne', sans-serif;
+  font-size: 0.9rem;
+  font-weight: bold;
+  transition: background-color 0.2s ease, border-color 0.2s ease, color 0.2s ease, transform 0.2s ease;
+}
+
+.btn-volver-inicio:hover,
+.btn-volver-inicio:focus-visible {
+  background-color: #8D5D3A;
+  border-color: #8D5D3A;
+  color: #FFF6E5;
+  transform: translateY(-2px);
+  outline: none;
+}
+
+.btn-volver-inicio:focus-visible {
+  outline: 2px solid #6B4024;
+  outline-offset: 2px;
 }
 
 /* 🌐 ========== ESCRITORIO GRANDE (hasta 1200px) ========== */
@@ -1488,16 +2043,29 @@ button[type="submit"]:hover {
   }
 
   /* 🌄 Escenario 5 – Ajustes visuales */
+  .montana-peque1 {
+    right: 48%;
+    width: 190px;
+  }
+
   .montana-peque2 {
-    display: none;
+    right: -4%;
+    width: 220px;
   }
 
   .montana-grande {
-    right: 0;
+    right: 8%;
+    width: 360px;
   }
 
-  .rafaga3 {
+  .rafaga-wrap-3 {
     display: none;
+  }
+
+  .esc5-pajaros {
+    right: calc(8% + 54px);
+    bottom: 430px;
+    width: 280px;
   }
 }
 
@@ -1671,15 +2239,25 @@ button[type="submit"]:hover {
     background-size: 250px 209px !important;
   }
 
-  #pc:hover, #pc:active {
-    background-image: url('../imagenes/pc_encendido.png') !important;
-    background-size: 250px 836px !important;
-    animation: animacionPCMobile 2s steps(4) infinite !important;
+  .pc-hover-terminal {
+    display: none !important;
   }
 
-  @keyframes animacionPCMobile {
-    from { background-position-y: 0; }
-    to { background-position-y: -836px; }
+  .esc3-decor {
+    display: none !important;
+  }
+
+  .esc4-sun {
+    top: 66px !important;
+    right: 16px !important;
+    left: auto !important;
+    width: 58px !important;
+  }
+
+  .esc4-moon {
+    top: 68px !important;
+    right: 16px !important;
+    width: 52px !important;
   }
 
   /* 🏔️ ESCENARIO 2 (Móvil - Disposición Vertical Limpia) */
@@ -1949,9 +2527,32 @@ button[type="submit"]:hover {
     padding: 2px 7px !important;
   }
 
-  /* 📩 ESCENARIO 5 (Móvil - Formulario con montañas restauradas) */
+  /* 📩 ESCENARIO 5 (Móvil - Estilo limpio y abierto fiel al original) */
   #escenario5 {
     padding-top: 90px;
+    padding-bottom: 1.8rem;
+    min-height: 100vh;
+    min-height: 100dvh;
+    justify-content: space-between;
+  }
+  #escenario5 .container {
+    padding-top: 0.5rem !important;
+    padding-bottom: 0.5rem !important;
+  }
+  .esc5-sol,
+  .esc5-pajaros,
+  .esc5-cordillera-fondo,
+  .esc5-pinos,
+  .nube-alta-esc5 {
+    display: none !important;
+  }
+  .nubes-esquinas-escenario5 {
+    display: block !important;
+    z-index: 2;
+  }
+  .nube-esquina-derecha {
+    width: 240px;
+    opacity: 0.9;
   }
   .montana-grande {
     display: block !important;
@@ -1966,7 +2567,12 @@ button[type="submit"]:hover {
   .formulario-contacto {
     max-width: 100%;
     width: 100%;
-    padding: 1.5rem 1rem;
+    background: transparent !important;
+    border: none !important;
+    border-radius: 0 !important;
+    box-shadow: none !important;
+    padding: 1.2rem 1rem 0.75rem;
+    gap: 1.45rem;
     margin-top: 10px;
     display: flex;
     flex-direction: column;
@@ -1975,28 +2581,70 @@ button[type="submit"]:hover {
     position: relative;
     z-index: 5;
   }
+  .postal-sello,
+  .contacto-subtitulo {
+    display: none !important;
+  }
+  .contacto-cabecera {
+    padding-right: 0;
+    align-items: center;
+  }
   .formulario-contacto h2 {
-    font-size: 1.5rem;
+    font-size: 1.55rem;
     text-align: center;
   }
   .fila-input {
     flex-direction: column;
-    gap: 1rem;
+    gap: 1.1rem;
     width: 100%;
   }
   .formulario-contacto form {
     width: 100%;
     align-items: center;
+    gap: 1.25rem;
+  }
+  .campo-contacto {
+    text-align: center;
+    font-weight: normal;
   }
   .formulario-contacto input,
   .formulario-contacto textarea {
     text-align: center;
-    font-size: 0.95rem;
+    font-size: 0.98rem;
+    padding: 0.45rem 0;
+    border-bottom: 1px solid #6D4C41;
+  }
+  .formulario-contacto textarea {
+    height: 82px;
+  }
+  .contacto-acciones {
+    align-self: center;
+    width: 100%;
+    justify-content: center;
   }
   button[type="submit"] {
     align-self: center;
     width: 100%;
     max-width: 220px;
+  }
+  .contacto-canales {
+    justify-content: center;
+    border-top: none;
+    padding-top: 0.25rem;
+  }
+  .canal-pill {
+    background-color: rgba(250, 245, 238, 0.92);
+  }
+  .esc5-footer {
+    position: relative;
+    bottom: auto;
+    margin-top: 1.25rem;
+    z-index: 5;
+  }
+  .esc5-footer-inner {
+    flex-direction: column;
+    gap: 0.65rem;
+    text-align: center;
   }
 }
 
@@ -2243,20 +2891,61 @@ button[type="submit"]:hover {
 .modal-category-icon { width: 44px; height: 44px; flex: 0 0 44px; }
 .modal-category-icon svg { width: 100%; height: 100%; display: block; }
 .modal-header p { margin: 5px 0 0 60px; font-size: 15px; line-height: 1.5; color: #62576e; }
-.modal-projects-list {
+.modal-stage {
+  position: relative;
   order: 1;
   min-height: 0;
+  display: flex;
+  align-items: center;
+  width: 100%;
+}
+.modal-projects-list {
+  flex: 1;
+  min-width: 0;
+  min-height: 0;
+  max-height: 100%;
   overflow-y: auto;
   overscroll-behavior: contain;
   display: flex;
   justify-content: center;
   align-items: stretch;
-  gap: 30px;
+  gap: 24px;
   padding: 18px 36px 28px;
   scrollbar-color: var(--portfolio-tint) transparent;
   scrollbar-width: thin;
 }
-.project-card { min-width: 0; min-height: 390px; flex: 0 0 calc((100% - 90px) / 4); display: flex; flex-direction: column; align-items: flex-start; padding: 12px; background: var(--portfolio-card); border: 1px solid rgba(64, 54, 83, .06); border-radius: 8px; }
+.modal-overlay.has-pagination .modal-projects-list {
+  padding-inline: 68px;
+}
+.modal-nav-arrow {
+  position: absolute;
+  top: 50%;
+  transform: translateY(-50%);
+  z-index: 3;
+  width: 42px;
+  height: 42px;
+  border: 0;
+  border-radius: 50%;
+  background: var(--portfolio-accent);
+  color: #fff8eb;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  transition: transform 0.2s ease, opacity 0.2s ease, filter 0.2s ease;
+}
+.modal-nav-arrow[hidden] { display: none; }
+.modal-nav-prev { left: 16px; }
+.modal-nav-next { right: 16px; }
+.modal-nav-arrow:hover:not(:disabled) {
+  filter: brightness(0.92);
+  transform: translateY(-50%) scale(1.07);
+}
+.modal-nav-arrow:disabled {
+  opacity: 0.28;
+  cursor: default;
+}
+.project-card { min-width: 0; min-height: 390px; flex: 0 0 calc((100% - 72px) / 4); display: flex; flex-direction: column; align-items: flex-start; padding: 12px; background: var(--portfolio-card); border: 1px solid rgba(64, 54, 83, .06); border-radius: 8px; }
 .project-artwork { width: 100%; aspect-ratio: 4 / 3; margin-bottom: 12px; border-radius: 5px; overflow: hidden; display: flex; align-items: center; justify-content: center; }
 .project-artwork :is(img, svg) { width: 100%; height: 100%; object-fit: contain; display: block; }
 .project-card h3 { font-size: 16px; line-height: 1.35; font-weight: 700; color: #403653; }
@@ -2281,7 +2970,14 @@ button[type="submit"]:hover {
 .btn-project-link:hover { filter: brightness(.9); }
 .pending-link { opacity: .55; cursor: default; }
 .modal-tabs[hidden] { display: none; }
-.modal-tabs { order: 2; display: flex; justify-content: center; gap: 8px; padding: 0 22px 20px; flex-shrink: 0; }
+.modal-tabs { order: 2; display: flex; justify-content: center; align-items: center; gap: 14px; padding: 0 22px 20px; flex-shrink: 0; }
+.modal-dots { display: flex; align-items: center; gap: 8px; }
+.modal-page-counter {
+  font-size: 12px;
+  font-weight: 700;
+  color: #62576e;
+  letter-spacing: 0.4px;
+}
 .tab-btn { width: 11px; height: 11px; border: 0; padding: 0; border-radius: 50%; background: #d6d0cb; cursor: pointer; }
 .tab-btn.active { background: var(--portfolio-accent); }
 .tab-btn:hover { outline: 3px solid var(--portfolio-tint); }
@@ -2296,7 +2992,11 @@ button[type="submit"]:hover {
   .modal-category-icon { width: 30px; height: 30px; flex-basis: 30px; }
   .modal-header p { margin-left: 0; font-size: 12px; }
   .btn-close-modal { top: 15px; right: 14px; width: 30px; height: 30px; font-size: 28px; }
-  .modal-projects-list { display: grid; grid-template-columns: minmax(0, 320px); padding: 12px 20px 14px; gap: 0; overflow: hidden; flex-shrink: 0; }
+  .modal-projects-list { display: grid; grid-template-columns: minmax(0, 320px); justify-content: center; padding: 12px 20px 14px; gap: 0; overflow: hidden; flex-shrink: 0; }
+  .modal-overlay.has-pagination .modal-projects-list { padding-inline: 46px; }
+  .modal-nav-arrow { width: 34px; height: 34px; }
+  .modal-nav-prev { left: 8px; }
+  .modal-nav-next { right: 8px; }
   .project-card { min-height: 0; padding: 10px; align-items: center; text-align: center; }
   .project-card-tags { justify-content: center; }
   .project-artwork { aspect-ratio: auto; margin-bottom: 10px; }
